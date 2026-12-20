@@ -1,0 +1,8 @@
+сервер: 200 True
+файл: 35740 байт
+POST /api/check: 200 accepted: True
+checklist: [('department', 'ok', None, None), ('institute', 'ok', None, None), ('city', 'ok', None, None), ('year', 'ok', None, None), ('style', 'ok', None, None), ('anonymization', 'ok', None, None)] | anon: ok
+файл НЕ сохранён в data/submissions
+/api/result: критерии 70/80 = 87.5% от максимума | вопросы 0 | штраф 0 | ИТОГ 70/100 | попытка 1
+>=75% от максимума 80 (без блица): True | итог >=75 на шкале 100 при 3 верных блицах: True
+сдачи в журнале: []

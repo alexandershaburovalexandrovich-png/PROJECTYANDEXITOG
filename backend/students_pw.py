@@ -19,6 +19,8 @@ import openpyxl
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PW_FILE = os.path.join(ROOT, "data", "students_passwords.xlsx")
+import os as _os
+PW_FILE = _os.environ.get("STUDENTS_PW_FILE") or PW_FILE
 GROUPS_FILE = os.path.join(ROOT, "data", "groups.xlsx")
 
 HEADER = ["Зачетка", "ФИО", "Пароль", "Попытки (макс 3)", "Последняя сдача", "Статус",
