@@ -30,3 +30,8 @@ __pycache__/
 site_test_results.json
 fix_verify_report.txt
 site_test_*data/_reg_run.xlsx
+data/_reg_run.xlsx
+data/_tmp_*
+data/_75_replace_log.txt
+site_test_*
+Тест_75процентов_v2.docx
