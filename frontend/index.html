@@ -1,0 +1,226 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка титульного листа · численные методы</title>
+<style>
+ :root{
+  --ink:#1c2440; --ink-soft:#3a4060; --muted:#6b7280;
+  --paper:#f5f7fb; --grid:rgba(59,79,212,.042);
+  --card:#ffffff; --card-line:#e1e6f2; --card-shadow:0 10px 30px -14px rgba(28,36,64,.35);
+  --accent:#3b4fd4; --accent-2:#5b6fe0; --accent-dark:#2b39b8;
+  --teal:#17877b; --teal-soft:#e4f4f1;
+  --amber:#d98a1f; --amber-soft:#fbf1de;
+  --rose:#c0392b; --rose-soft:#fbe6e3;
+  --serif:"Cambria Math","Cambria",Georgia,"Times New Roman",STIXTwoMath,serif;
+  --ui:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+ }
+ html,body{margin:0;padding:0}
+ body{
+  font-family:var(--ui); color:var(--ink); background:var(--paper);
+  background-image:repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 26px),
+                    repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 26px);
+  background-attachment:fixed;
+ }
+ .wrap{max-width:760px;margin:0 auto;padding:28px 18px 64px}
+
+ .topbar{position:relative;overflow:hidden;border-radius:18px 18px 0 0;margin:0 -18px 6px;
+         background:linear-gradient(135deg,#1c2440 0%,#3b4fd4 55%,#5b6fe0 100%);color:#fff}
+ .eyebrow{position:relative;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+           color:rgba(255,255,255,.82);font-weight:700;padding:16px 22px 2px}
+ h1{position:relative;font-family:var(--serif);font-size:26px;margin:0 22px 6px;font-weight:700;letter-spacing:.2px}
+ .top-kicker{position:relative;margin:0 22px 14px;font-size:12.5px;color:rgba(255,255,255,.85)}
+
+ .card{position:relative;background:var(--card);border:1px solid var(--card-line);border-radius:16px;
+       padding:20px 22px;margin:16px 0;box-shadow:var(--card-shadow);overflow:hidden}
+ .card::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:16px 0 0 16px;
+              background:linear-gradient(180deg,var(--accent),var(--teal));opacity:.85}
+ a.matlink{font-size:13.5px;color:var(--accent);text-decoration:underline;display:inline-block;padding:4px 0}
+ pre{background:#f4f5f8;padding:10px;border-radius:8px;font-size:12px;overflow:auto;font-family:ui-monospace,Consolas,monospace}
+
+ .note{color:var(--muted);font-size:13.5px;line-height:1.55;margin:6px 0 2px}
+ .note b{color:var(--ink-soft)} .note .eq{font-family:var(--serif);color:var(--accent-dark)}
+ .muted{color:var(--muted);font-size:13px}
+ .note .eq{font-family:var(--serif);color:var(--accent-dark)}
+
+ .qhead{position:relative;font-family:var(--serif);font-size:17px;font-weight:700;
+        margin:0 0 10px;padding:8px 0 8px 10px;border-left:4px solid var(--accent)}
+ .qhead .gl{font-family:var(--serif);color:var(--accent);margin-right:6px}
+
+ label{font-size:13px;font-weight:700;color:var(--ink-soft);display:block;margin:8px 0 4px}
+ input[type=text],input[type=email],input[type=password],input[type=number]{
+  width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #cdd5e4;border-radius:11px;
+  font-size:15px;background:#fbfcfe;color:var(--ink);transition:border-color .15s,box-shadow .15s;font-family:var(--ui)}
+ input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,79,212,.14)}
+ input::placeholder{color:#aab3c2}
+
+ .btn{display:inline-flex;align-items:center;gap:7px;justify-content:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      color:#fff;border:none;padding:11px 18px;border-radius:11px;font-size:14.5px;font-weight:600;cursor:pointer;
+      box-shadow:0 7px 18px -8px rgba(59,79,212,.55);transition:transform .1s,box-shadow .15s,filter .15s}
+ .btn:hover:not(:disabled){filter:brightness(1.05);transform:translateY(-1px);box-shadow:0 10px 24px -8px rgba(59,79,212,.7)}
+ .btn:active:not(:disabled){transform:translateY(0)}
+ .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ .btn:disabled{background:#aab3c2;box-shadow:none;cursor:not-allowed;filter:none}
+ .btn.accent{background:linear-gradient(135deg,#17877b,#2aa79c)}
+ .btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent);box-shadow:none}
+ .btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+
+ #drop{position:relative;border:2px dashed var(--accent);border-radius:14px;padding:44px 20px;text-align:center;
+       cursor:pointer;background:#fbfcfe;transition:background .15s,border-color .15s,transform .15s}
+ #drop:hover{border-color:var(--accent-2);background:rgba(59,79,212,.045)}
+ #drop.over{background:rgba(91,111,224,.09);border-color:#2b39b8;transform:scale(1.008)}
+ #drop .dglyph{font-family:var(--serif);font-size:30px;line-height:1;color:var(--accent);margin-bottom:10px}
+ #drop .dlabel{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink-soft)}
+ #drop .dsub{font-size:12.5px;color:var(--muted);margin-top:6px}
+ #drop.ok{background:var(--teal-soft);border-color:var(--teal)}
+ #drop.ok .dglyph{color:var(--teal)}
+ #file{display:none}
+ #fname{color:var(--muted);font-size:12.5px;margin-top:8px}
+
+ .flag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12.5px;font-weight:700;letter-spacing:.2px}
+ .g{background:var(--teal-soft);color:var(--teal)} .r{background:var(--rose-soft);color:var(--rose)}
+ .y{background:var(--amber-soft);color:var(--amber)}
+ .row{display:flex;gap:9px;align-items:center;padding:9px 6px;border-bottom:1px solid #edf0f6;font-size:14.5px;border-radius:8px}
+ #ok,#bad{display:none} #ok.show,#bad.show{display:block}
+ .row:last-child{border-bottom:none}
+ .row .lbl{color:var(--ink-soft)}
+
+ #modal{position:fixed;inset:0;background:rgba(18,24,44,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+ #modal.show{display:flex}
+ .md{background:#fff;border:1px solid var(--card-line);border-radius:18px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:24px;box-shadow:0 24px 60px -18px rgba(28,36,64,.6)}
+ .md h2{margin-top:0;font-family:var(--serif);font-size:20px;color:var(--ink)}
+ .md p{line-height:1.6}
+ .md .btn{width:100%;margin-top:14px}
+
+ #qpre,#qflow,#qsummary{display:none}
+ .qnote{font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:12px}
+ .qtimer{font-family:var(--serif);font-size:40px;font-weight:700;text-align:center;padding:14px 0 6px;
+         color:var(--teal);font-variant-numeric:tabular-nums;letter-spacing:1px}
+ .qtimer.low{color:var(--amber);text-shadow:0 0 24px rgba(217,138,31,.35)}
+ .qbar{height:9px;border-radius:7px;background:linear-gradient(90deg,#e6e9f1,#dfe4ee);overflow:hidden;margin:6px 0 16px;box-shadow:inset 0 1px 2px rgba(28,36,64,.08)}
+ .qbar>i{display:block;height:100%;width:100%;border-radius:7px;background:linear-gradient(90deg,var(--teal),#2aa79c);transition:width .3s ease;box-shadow:0 0 10px rgba(23,135,123,.45)}
+ .qbar.low>i{background:linear-gradient(90deg,var(--amber),#e89a3c)}
+ .qchip{display:inline-block;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:700;margin:7px 0}
+ .qchip.g{background:var(--teal-soft);color:var(--teal)} .qchip.r{background:var(--rose-soft);color:var(--rose)} .qchip.y{background:var(--amber-soft);color:var(--amber)}
+ #qans{width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #cdd5e4;border-radius:11px;font-size:15px;margin:4px 0 6px;background:#fbfcfe}
+ #qansmeta{font-size:12px;color:#8a92a6;margin-bottom:10px}
+ .qrow{display:flex;gap:9px;align-items:center}
+ .qlink{font-size:13px;color:var(--accent);cursor:pointer;margin-left:8px}
+ .qsum{border-top:1px solid #edf0f6;margin-top:12px;padding-top:12px;font-size:14px}
+ .qitem{font-size:13.5px;padding:7px 6px;border-bottom:1px solid #edf0f6}
+
+ #resulttable{margin-top:4px}
+ #resulttable table{border-collapse:collapse;width:100%;font-size:13px;background:#fff;border-radius:10px;overflow:hidden}
+ #resulttable caption{caption-side:top;text-align:left;font-family:var(--serif);font-size:13.5px;font-style:italic;
+                      color:var(--ink-soft);padding:4px 0 8px}
+ #resulttable th{background:linear-gradient(135deg,var(--ink),#33406b);color:#fff;font-weight:700;
+                 font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:9px 10px;text-align:left}
+ #resulttable th.num,#resulttable td.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--serif)}
+ #resulttable td{border-bottom:1px solid #eef1f7;padding:9px 10px;vertical-align:top}
+ #resulttable tr:nth-child(even) td{background:rgba(59,79,212,.028)}
+ #resulttable tr:hover td{background:rgba(59,79,212,.065)}
+ .rsum{font-size:14px;font-weight:700;margin-top:12px;line-height:1.7;color:var(--ink-soft)}
+ .rsum b{color:var(--ink)}
+ .rsum .math{font-family:var(--serif);color:var(--accent-dark)}
+
+ .eqfoot{margin-top:34px;text-align:center;color:#9aa3b8;font-size:12px;line-height:1.8}
+ .eqfoot .eq{font-family:var(--serif);color:#7d87a0;font-style:italic;letter-spacing:.4px}
+ .eqfoot .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#c6cee0;margin:0 6px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="topbar">
+ <div class="eyebrow">Численные методы · нелинейные уравнения</div>
+ <h1>Проверка титульного листа</h1>
+</div>
+<div class="wrap">
+
+<p class="note">docx (рекомендуем) или pdf, до 10 МБ. В поле «Зачетка» — номер зачётной книжки в формате РИ-ХХХХХХ (6 цифр), тот же, что на титульном листе работы. Попыток в окне 1 час — 3 (по одному файлу на попытку: 2-я успешная −5 баллов, 3-я −10). Заполняйте поля и <b>уникальный пароль</b> из файла students_passwords.xlsx — без него работа не проверяется.</p>
+
+<div id="ok" style="display:none"></div><div id="bad" style="display:none"></div>
+
+<div class="card" id="materials">
+ <div style="font-family:var(--serif);font-size:16.5px;font-weight:700;margin-bottom:10px"><span class="gl">∫</span>Материалы к лабораторной работе</div>
+ <div style="display:flex;flex-direction:column;gap:6px">
+  <a href="/static/laboratornaya_chislennye_metody.docx" class="matlink" download>📄 Лабораторная работа «Численное решение нелинейных уравнений» (теория и варианты)</a>
+  <a href="/static/kriterii_ocenivaniya.docx" class="matlink" download>📄 Критерии оценивания лабораторной работы</a>
+ </div>
+</div>
+
+<div class="card">
+ <label>Зачетка (РИ-ХХХХХХ, как на титульном листе)</label><input id="fio" placeholder="РИ-100001" autocomplete="off" pattern="[Рр][Ии]-\d{6}" inputmode="numeric">
+ <label>ФИО упрощённо (Фамилия И.О., как на титульном листе)</label><input id="fio_short" placeholder="Иванов И.И." autocomplete="off">
+ <label>Группа (например ПИ-01)</label><input id="group" placeholder="ПИ-01" autocomplete="off">
+ <label>Электронная почта студента (сюда придут результаты проверки)</label><input id="email" placeholder="student@urfu.ru" autocomplete="off" type="email">
+ <label>Уникальный пароль студента (из файла students_passwords.xlsx, закреплён за зачёткой)</label><input id="pw" placeholder="8 символов, например HUq5PMWv" autocomplete="off" type="password">
+ <div id="drop" onclick="document.getElementById('file').click()" ondragover="ev=>{ev.preventDefault();this.classList.add('over')}" ondragleave="ev=>this.classList.remove('over')" ondrop="ev=>{ev.preventDefault();this.classList.remove('over');document.getElementById('file').files=ev.dataTransfer.files;onpick()}">
+  <div class="dglyph">√∫Δ</div>
+  <div id="droptext" class="dlabel">Нажмите или перетащите сюда файл работы (.docx / .pdf)</div>
+  <div class="dsub">один файл на попытку · максимум 3 попытки</div>
+  <input id="file" type="file" accept=".docx,.pdf" onchange="onpick()">
+ </div>
+ <div id="fname" class="muted"></div>
+ <button class="btn" id="go" disabled onclick="send()">Проверить</button>
+ <button class="btn ghost" id="showresult" style="margin-top:8px" onclick="loadResult()">Показать результаты проверки</button>
+</div>
+
+<div class="card" id="resultcard" style="display:none">
+ <div class="qhead"><span class="gl">√</span>Результаты проверки работы (с учётом блиц-вопросов)</div>
+ <div id="resulthead" class="muted" style="font-size:13px;margin-bottom:8px"></div>
+ <div id="resulttable" style="overflow-x:auto"></div>
+ <div class="btnrow">
+  <button class="btn accent" id="resultpdf" onclick="downloadResultPdf()">Скачать PDF</button>
+  <button class="btn" id="resultsend" onclick="sendResultEmail()">Отправить на почту</button>
+  <button class="btn ghost" onclick="loadResult()">Обновить результаты</button>
+ </div>
+ <div id="resultmsg" class="muted" style="margin-top:8px;font-size:13px"></div>
+</div>
+
+<div class="card" id="status" style="display:none"></div>
+<div class="card" id="result" style="display:none"></div>
+
+<div class="card" id="qpre">
+ <div class="qhead"><span class="gl">Σ</span>Вопросы по лабораторной работе</div>
+ <div id="qrules" class="qnote"></div>
+ <button class="btn" id="qready">Готов</button>
+</div>
+
+<div class="card" id="qflow">
+ <div class="qhead"><span class="gl">xₙ</span>Вопрос <span id="qnum">1</span> из <span id="qtotal">4</span> · <span id="qclass"></span> · таймер <span id="qlimit">10</span> с</div>
+ <div class="qtimer" id="qtimer">10</div>
+ <div class="qbar" id="qbar"><i id="qbarfill"></i></div>
+ <div id="qtext"></div>
+ <div class="qrow">
+  <input id="qans" placeholder="Ответ (до 60 символов, до 3 предложений)">
+ </div>
+ <div id="qansmeta" class="muted"></div>
+ <button class="btn" id="qsubmit" disabled>Ответить</button>
+ <div id="qverdict"></div>
+</div>
+
+<div class="card" id="qsummary">
+ <div class="qhead"><span class="gl">lim</span>Итог по вопросам</div>
+ <div id="qsumlines"></div>
+ <div class="qsum" id="qsumtotal"></div>
+</div>
+
+<div class="card" id="qjournalcard" style="display:none">
+ <div class="qhead"><span class="gl">Δ</span>Журнал: работа + вопросы (п. 3)</div>
+ <div id="qjournal" class="qnote"></div>
+</div>
+
+</div>
+
+<div id="modal">
+ <div class="md" id="mdinner"></div>
+</div>
+
+<div class="eqfoot">
+ <span class="dot"></span><span class="eq">xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ) · метод половинного деления · метод хорд · метод секущих · метод Ньютона · метод простых итераций</span><span class="dot"></span>
+ <br>«Численные методы решения нелинейных уравнений» — проверка титульного листа, блиц-вопросы и результаты проверки в PDF для студентов группы.
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

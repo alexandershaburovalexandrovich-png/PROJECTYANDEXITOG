@@ -1,0 +1,6 @@
+module file: C:\Users\Александр Шабуров\OneDrive\Desktop\PROJECTYANDEXITOG\backend\norm.py
+has casefold line: True
+has replace ё: True
+GOT repr: 'елкин артем'
+GOT hex: 0435 043b 043a 0438 043d 0020 0430 0440 0442 0435 043c
+EQ: False

@@ -1,0 +1,32 @@
+# Данные с паролями студентов и живые журналы — НЕ в репозиторий (генерируются при первом запуске)
+data/students_passwords.xlsx
+data/journal.sqlite
+data/journal.sqlite-*
+data/sessions_state.json
+data/work_numeric.json
+data/results_pdfs/
+data/submissions/
+data/_tmp_*
+data/_t.docx
+data/_anon*.docx
+data/_dbg.docx
+data/_probe_*.docx
+data/_blank.pdf
+data/results_journal.xlsx
+
+# Одноранговая git-копия опубликованного сайта (у неё свой репозиторий) — не включать в основной
+sites/
+
+# Кэш и артефакты Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log
+
+# Переменные окружения и секреты
+.env
+
+# Следы отладочных прогонов (по желанию можно оставить — не критично)
+site_test_results.json
+fix_verify_report.txt
+site_test_*
