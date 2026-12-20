@@ -29,4 +29,4 @@ __pycache__/
 # Следы отладочных прогонов (по желанию можно оставить — не критично)
 site_test_results.json
 fix_verify_report.txt
-site_test_*
+site_test_*data/_reg_run.xlsx
