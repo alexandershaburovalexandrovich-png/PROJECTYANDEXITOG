@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 import io, json, os, sys, urllib.request, urllib.error
-sys.path.insert(0, r"C:\Users\Александр Шабуров\OneDrive\Desktop\PROJECTYANDEXITOG")
+sys.path.insert(0, r"C:\Users\Александр Студент\OneDrive\Desktop\PROJECTYANDEXITOG")
 from docx import Document
 from docx.shared import Pt
 
 BASE = "http://127.0.0.1:8080"
-ROOT = r"C:\Users\Александр Шабуров\OneDrive\Desktop\PROJECTYANDEXITOG"
+ROOT = r"C:\Users\Александр Студент\OneDrive\Desktop\PROJECTYANDEXITOG"
 
 def build_docx(paras):
     d = Document()

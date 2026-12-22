@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import io, json, sys, urllib.request, urllib.error
-sys.path.insert(0, r"C:\Users\Александр Шабуров\OneDrive\Desktop\PROJECTYANDEXITOG")
+sys.path.insert(0, r"C:\Users\Александр Студент\OneDrive\Desktop\PROJECTYANDEXITOG")
 from docx import Document
 from docx.shared import Pt
 

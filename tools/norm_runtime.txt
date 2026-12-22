@@ -1,4 +1,4 @@
-module file: C:\Users\Александр Шабуров\OneDrive\Desktop\PROJECTYANDEXITOG\backend\norm.py
+module file: C:\Users\Александр Студент\OneDrive\Desktop\PROJECTYANDEXITOG\backend\norm.py
 has casefold line: True
 has replace ё: True
 GOT repr: 'елкин артем'

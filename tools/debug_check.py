@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import sys
-sys.path.insert(0, r"C:\Users\Александр Шабуров\OneDrive\Desktop\PROJECTYANDEXITOG")
+sys.path.insert(0, r"C:\Users\Александр Студент\OneDrive\Desktop\PROJECTYANDEXITOG")
 from backend.norm import norm
 print("NORM:", repr(norm("Иванов  Иван\tИванович")))
 from docx import Document
@@ -14,7 +14,7 @@ r.font.name = "Times New Roman"
 r.font.size = Pt(14)
 d.add_paragraph("ИнФО УрФУ")
 d.add_paragraph("Екатеринбург 2026")
-path = r"C:\Users\Александр Шабуров\OneDrive\Desktop\PROJECTYANDEXITOG\data\_dbg.docx"
+path = r"C:\Users\Александр Студент\OneDrive\Desktop\PROJECTYANDEXITOG\data\_dbg.docx"
 d.save(path)
 ex = extract(path, ".docx")
 print("TEXT:", repr(ex["text"]))

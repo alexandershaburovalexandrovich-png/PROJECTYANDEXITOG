@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import sys, importlib
-sys.path.insert(0, r"C:\Users\Александр Шабуров\OneDrive\Desktop\PROJECTYANDEXITOG")
+sys.path.insert(0, r"C:\Users\Александр Студент\OneDrive\Desktop\PROJECTYANDEXITOG")
 import backend.norm as m
 importlib.reload(m)
 src = open(m.__file__, encoding="utf-8").read()
@@ -13,4 +13,4 @@ out.append("GOT repr: " + repr(got))
 out.append("GOT hex: " + " ".join("%04x" % ord(c) for c in got))
 exp = "елкин артём"
 out.append("EQ: " + str(got == exp))
-open(r"C:\Users\Александр Шабуров\OneDrive\Desktop\PROJECTYANDEXITOG\tools\norm_runtime.txt", "w", encoding="utf-8").write("\n".join(out))
+open(r"C:\Users\Александр Студент\OneDrive\Desktop\PROJECTYANDEXITOG\tools\norm_runtime.txt", "w", encoding="utf-8").write("\n".join(out))

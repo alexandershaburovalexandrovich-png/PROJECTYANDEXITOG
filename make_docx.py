@@ -11,8 +11,8 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
-OUT = r"C:\Users\Александр Шабуров\OneDrive\Desktop\PROJECTYANDEXITOG"
-TMP = r"C:\Users\Александр Шабуров\AppData\Local\Temp\opencode\eqimg2"
+OUT = r"C:\Users\Александр Студент\OneDrive\Desktop\PROJECTYANDEXITOG"
+TMP = r"C:\Users\Александр Студент\AppData\Local\Temp\opencode\eqimg2"
 os.makedirs(TMP, exist_ok=True)
 
 def f1(x): return math.cos(x)-x
