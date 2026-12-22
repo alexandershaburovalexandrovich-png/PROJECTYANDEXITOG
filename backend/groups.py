@@ -22,7 +22,7 @@ _NOT_FIO_FIRST = ("фио", "фамилия", "студент", "имя", "№",
 
 DEMO_SHEETS = ["ПИ-01", "ПИ-02", "ПИ-03"]
 COL_A, COL_B, COL_C, COL_D = 1, 2, 3, 4
-HEADER_A, HEADER_B, HEADER_C, HEADER_D = "Номер зачетки", "ФамилияИО", "Дата сдачи", "Статус"
+HEADER_A, HEADER_B, HEADER_C, HEADER_D = "Номер зачетки", "Студент", "Дата сдачи", "Статус"
 HEADER_ROW = 1
 FIRST_DATA_ROW = 2
 
@@ -198,7 +198,8 @@ class GroupDir:
             rows = _raw_rows(ws)
             ident_n = norm(ident)
             ident_raw = str(ident).strip()
-            short = str(short_fio).strip() if short_fio else ""
+            # ФИО больше не храним: только обезличенная метка «Студент<зачётка>».
+            short = "Студент" + ident_raw
             matched = [(i, r) for i, r in enumerate(rows) if r[0] == ident_n]
             if matched:
                 rows[matched[0][0]] = (ident_n, ident_raw, short, date_str, status)

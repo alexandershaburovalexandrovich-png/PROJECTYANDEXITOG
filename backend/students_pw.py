@@ -23,7 +23,7 @@ import os as _os
 PW_FILE = _os.environ.get("STUDENTS_PW_FILE") or PW_FILE
 GROUPS_FILE = os.path.join(ROOT, "data", "groups.xlsx")
 
-HEADER = ["Зачетка", "ФИО", "Пароль", "Попытки (макс 3)", "Последняя сдача", "Статус",
+HEADER = ["Зачетка", "Студент", "Пароль", "Попытки (макс 3)", "Последняя сдача", "Статус",
           "Средний балл по попыткам (округл. вверх)"]
 FIRST_ROW = 2
 
@@ -172,7 +172,7 @@ def upsert_student(group, ident, fio_short="", password=None, path=None):
             new_pw = password or (matched[0][1][2] if matched and matched[0][1][2] else None)
             if not new_pw:
                 new_pw = _unique_password(existing_pw)
-            row = [str(ident).strip(), str(fio_short).strip(), str(new_pw).strip(),
+            row = [str(ident).strip(), "Студент" + str(ident).strip(), str(new_pw).strip(),
                    matched[0][1][3] if matched and matched[0][1][3] is not None else 0,
                    matched[0][1][4] if matched and matched[0][1][4] is not None else "",
                    matched[0][1][5] if matched and matched[0][1][5] is not None else "",
@@ -243,7 +243,7 @@ def rebuild_from_groups(groups_path=None, pw_path=None):
                     continue
                 if str(a).strip().lower() in ("номер зачетки", "номер зачётки", "зачетки", "зачётки", "фио", "фамилия"):
                     continue
-                rows.append((str(a).strip(), str(row[1] or "").strip() if len(row) > 1 and row[1] else ""))
+                rows.append((str(a).strip(), "Студент" + str(a).strip()))
             roster[g] = rows
         wb.close()
     except Exception:
