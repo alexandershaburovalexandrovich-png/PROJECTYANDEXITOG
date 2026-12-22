@@ -227,8 +227,8 @@ def validate_short(fio_short):
     return None, s
 
 
-FIO_INITIAL_RE = re.compile(r"[А-ЯЁ][а-яё]+[ \t]+[А-ЯЁ]\.[ \t]*[А-ЯЁ]\.")
-FIO_FULL_RE = re.compile(r"(?<![а-яё])[А-ЯЁ][а-яё]+[ \t]+[А-ЯЁ][а-яё]+[ \t]+[А-ЯЁ][а-яё]+(?![а-яё])")
+FIO_INITIAL_RE = re.compile(r"[А-ЯЁ][а-яё0-9]+[ \t]+[А-ЯЁ]\.[ \t]*[А-ЯЁ]\.")
+FIO_FULL_RE = re.compile(r"(?<![а-яё])[А-ЯЁ][а-яё0-9]+[ \t]+[А-ЯЁ][а-яё0-9]+[ \t]+[А-ЯЁ][а-яё0-9]+(?![а-яё])")
 FIO_WORD_RE = re.compile(r"(^|\s)(иванов\w*|петров\w*|сидоров\w*|тестов\w*|никто|андреев\w*|борисов\w*|алымов\w*)($|\s)", re.IGNORECASE)
 
 
