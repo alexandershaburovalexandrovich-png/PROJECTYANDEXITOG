@@ -26,7 +26,6 @@ async function send(){
   const fd = new FormData();
   fd.append('file', file);
   fd.append('fio', $('fio').value.trim());
-  fd.append('fio_short', $('fio_short').value.trim());
   fd.append('group', $('group').value.trim());
   fd.append('password', pwVal());
   let r;

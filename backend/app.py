@@ -217,12 +217,32 @@ def _derive_work_ranges(text):
 
 def validate_short(fio_short):
     s = (fio_short or "").strip()
+    if not s:
+        return None, s
     if standards.KEY_MODE == "record_book":
-        if not s or "." not in s or len(s) < 4:
+        if "." not in s or len(s) < 4:
             return err_json(422, "bad_fio_short", "Укажите ФИО (фамилия + инициалы)", "Формат «Иванов И.И.». Как на титульном листе.")
         if re.fullmatch(standards.RECORD_BOOK_RE, s):
             return err_json(422, "bad_fio_short", "В поле «ФИО» не нужно вписывать номер зачётки", "Номер зачётки — отдельное поле «Зачетка».")
     return None, s
+
+
+FIO_INITIAL_RE = re.compile(r"[А-ЯЁ][а-яё]+[ \t]+[А-ЯЁ]\.[ \t]*[А-ЯЁ]\.")
+FIO_FULL_RE = re.compile(r"(?<![а-яё])[А-ЯЁ][а-яё]+[ \t]+[А-ЯЁ][а-яё]+[ \t]+[А-ЯЁ][а-яё]+(?![а-яё])")
+FIO_WORD_RE = re.compile(r"(^|\s)(иванов\w*|петров\w*|сидоров\w*|тестов\w*|никто|андреев\w*|борисов\w*|алымов\w*)($|\s)", re.IGNORECASE)
+
+
+def detect_fio_in_text(text):
+    """Возвращает строку-упоминание ФИО в тексте работы или None."""
+    if not text:
+        return None
+    for m in FIO_INITIAL_RE.finditer(text):
+        return m.group(0).strip()
+    for m in FIO_FULL_RE.finditer(text):
+        return m.group(0).strip()
+    for m in FIO_WORD_RE.finditer(text):
+        return m.group(2).strip()
+    return None
 
 
 def find_student(ident, group):
@@ -560,6 +580,18 @@ async def check(file: UploadFile = File(...), fio: str = Form(...), fio_short: s
         except OSError:
             pass
         return err_json(422, "no_text_layer", "В PDF нет текста (возможно, скан)", standards.PDF_OCR_NOTE)
+
+    file_text = ex.get("text") or ""
+    fio_hit = detect_fio_in_text(file_text)
+    if fio_hit:
+        try:
+            os.remove(tmp_path)
+        except OSError:
+            pass
+        return err_json(422, "fio_in_file",
+                        "Невозможно принять такой файл: в работе упоминаются ФИО",
+                        "Уберите фамилию, имя и отчество (в т.ч. инициалы «Фамилия И.О.») с титульного листа и из текста работы. "
+                        "Работа принимается только обезличенной — по номеру зачётной книжки. Файл не сохранён.")
 
     res = run_checks(ex, fio_n, anonym_status="not_applied")
     attempt = st["attempt"]
